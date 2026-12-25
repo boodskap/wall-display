@@ -1,0 +1,14 @@
+partdown 3
+part "Screen clip" {
+  material "PETG"
+  color "#4f8a96"
+  made by print(walls: 4, infill: 60)
+  or made by print(walls: 4, infill: 60), material "ASA"
+  param reach = 3.4 mm in 2..5 mm "How far it covers the board"
+  // Holds the edge of the screen's board. Its straight back lies along the wall, so it can't turn.
+  sketch plan on xy { outline = rect(14 mm, 7.9 mm + reach, center: [0, (0.1 mm + reach) / 2 + 0.25 mm], corner: 1 mm) }
+  plate = extrude(plan, 2.6 mm, down: true)
+  screw = hole(plate.bottom, at: [0, 0], d: 2.8 mm)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

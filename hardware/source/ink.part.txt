@@ -1,0 +1,32 @@
+partdown 3
+part "Example picture" {
+  bought
+  designation ""
+  mass 0.01 g
+  color "#1b1b1b"
+  param up = 3 mm in -7..7 mm "Picture above the middle of the board"
+  // An example picture, raised by a hair so that it shows
+  let top = up + 31.8 mm
+  sketch head_plan on xy {
+    head = rect(84.8 mm, 6.4 mm, center: [0, top - 3.2 mm]) - text("Fri 25 Dec, 14:35", height: 2.8 mm, font: bold, at: [-40 mm, top - 4.6 mm]) - text("valid until 15:10", height: 2.6 mm, font: sans, at: [8 mm, top - 4.6 mm])
+    alarm = rect(84.8 mm, 9.9 mm, center: [0, top - 11.8 mm]) - text("Under the sink", height: 2.8 mm, font: bold, at: [-39 mm, top - 11.2 mm]) - text("Leak, 2 min old (14:33)", height: 2.2 mm, font: sans, at: [-39 mm, top - 15 mm]) - text("ALERT", height: 5 mm, font: bold, at: [16 mm, top - 14.4 mm])
+  }
+  head_ink = extrude(head_plan, 0.05 mm)
+  sketch rows_plan on xy {
+    a = text("Roof tank", height: 2.8 mm, font: bold, at: [-39 mm, top - 22 mm])
+    a2 = text("4 min old (14:31)", height: 2.2 mm, font: sans, at: [-39 mm, top - 26 mm])
+    a3 = text("72 %", height: 5 mm, font: bold, at: [21 mm, top - 25 mm])
+    b = text("Kitchen gas", height: 2.8 mm, font: bold, at: [-39 mm, top - 33 mm])
+    b2 = text("9 min old (14:26)", height: 2.2 mm, font: sans, at: [-39 mm, top - 37 mm])
+    b3 = text("9 days", height: 5 mm, font: bold, at: [17 mm, top - 36 mm])
+    c = text("Bedroom", height: 2.8 mm, font: bold, at: [-39 mm, top - 44 mm])
+    c2 = text("7 min old (14:28)", height: 2.2 mm, font: sans, at: [-39 mm, top - 48 mm])
+    c3 = text("24.6 °C", height: 5 mm, font: bold, at: [14 mm, top - 47 mm])
+    d = text("1 of 4 needs attention", height: 2.4 mm, font: bold, at: [-39 mm, top - 59 mm])
+    l1 = rect(84.8 mm, 0.3 mm, center: [0, top - 28.5 mm])
+    l2 = rect(84.8 mm, 0.3 mm, center: [0, top - 39.5 mm])
+    l3 = rect(84.8 mm, 0.3 mm, center: [0, top - 50.5 mm])
+  }
+  rows_ink = extrude(rows_plan, 0.05 mm)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

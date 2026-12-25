@@ -1,0 +1,13 @@
+partdown 3
+part "Screen board" {
+  bought
+  designation "4.2 inch e-paper module, 400 x 300, black and white, version 2, SPI"
+  mass 24 g
+  color "#1d4f9c"
+  // rough: board size from the maker's pages. The parts on its back are drawn from memory.
+  sketch plan on xy(-1.2 mm) { board = rect(103 mm, 78.5 mm, corner: 1.5 mm) }
+  board = extrude(plan, 1.6 mm, down: true)
+  sketch plug_plan on xy(-2.8 mm) { socket = rect(18 mm, 6 mm, center: [0, 30 mm]) }
+  socket = extrude(plug_plan, 6 mm, down: true)
+  frame front = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

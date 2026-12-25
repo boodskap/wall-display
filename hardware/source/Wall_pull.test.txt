@@ -1,0 +1,65 @@
+{
+ "title": "Pulled off the wall",
+ "format": "5.158",
+ "target": 2,
+ "body": "case",
+ "inputs": [],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dpg996k2166136261;axis=z;parts=23bu6,1,1 3iv3f,1,1 4w1e5,1,1 bpv4o,1,1 ebdw2,1,1 nk2mj,1,1 rvjac,1,1 syq3g,1,1 w3ryk,1,1 yk7b0,1,1 z1rmq,4,4;23bu6:contact=-41.4,70.6,-27.8,57 -2,138.2,64.5,123.5 0,23.6,21.6,21.7;3iv3f:contact=-41.4,70.6,-39,39 -2,138.2,0.4,38.8 0,23.6,8,11.2;4w1e5:contact=-41.4,70.6,-41.4,70.6 -2,138.2,40.6,138.2 0,23.6,18.5,23.6;bpv4o:contact=-41.4,70.6,-17.4,32.6 -2,138.2,2.6,36.6 0,23.6,10.2,20.2;ebdw2:contact=-41.4,70.6,-30.4,59.6 -2,138.2,50.2,127.2 0,23.6,20.4,21.6;nk2mj:contact=-41.4,70.6,-41,41.2 -2,138.2,0.4,38.8 0,23.6,9.6,23.6;rvjac:contact=-41.4,70.6,-36.6,-19.4 -2,138.2,1.4,30.4 0,23.6,16,20.8;syq3g:contact=-41.4,70.6,-36.9,66.1 -2,138.2,49.5,128 0,23.6,12.8,20.4;w3ryk:contact=-41.4,70.6,33,55.5 -2,138.2,59.1,76.9 0,23.6,3,7.4;yk7b0:contact=-41.4,70.6,47.9,57.4 -2,138.2,121.8,138.2 0,23.6,2.9,12.3;z1rmq:contact=-41.4,70.6,-28.4,-28.4,43.6,43.6,-14.4,-14.4,57.6,57.6 -2,138.2,41.7,41.7,124.4,124.4,53,53,135.7,135.7 0,23.6,15.9,15.9,15.9,15.9,18.5,18.5,18.5,18.5;4w1e5:layout=10900,0,14.6,89.4,21.1,112,140.2,23.6;#=cu44sn",
+  "touches": "0=0;1=0;2=0;3=0;4=0;5=1;5:4w1e5=1",
+  "strength": "formed=",
+  "answer": "source=dpg996k2166136261;axis=z;solid=2684267647;strength=3213087509;up=[0,0,1];asked=3320258016;seconds=39"
+ },
+ "partBox": [
+  [-41.4,-2,0],
+  [70.6,138.2,23.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,-1,0],
+ "loadDuration": 0,
+ "temperature": "40 °C",
+ "clamps": [
+  {
+   "name": "Low left screw",
+   "faces": [
+    "wall_screws hole [0,0,-1] from [-7.25,17.35,0] to [-2.75,21.85,2] 0t7z-m3x4-139-qhd0-@0jqb"
+   ]
+  },
+  {
+   "name": "Low right screw",
+   "faces": [
+    "wall_screws hole [0,0,-1] from [24.75,17.35,0] to [29.25,21.85,2] 0t7z-s0yb-139-zc4n-@ep7g"
+   ]
+  },
+  {
+   "name": "Top left screw",
+   "faces": [
+    "top_wall_screws hole [0,0,-1] from [-34.65,109.75,0] to [-30.15,114.25,3.6] 0t7z-m3x4-251-alrv-@qikn"
+   ]
+  },
+  {
+   "name": "Top right screw",
+   "faces": [
+    "top_wall_screws hole [0,0,-1] from [59.35,109.75,0] to [63.85,114.25,3.6] 0t7z-s0yb-251-5ad0-@35gw"
+   ]
+  },
+  {
+   "name": "Wall",
+   "faces": [
+    "body flat [0,0,-1] from [-40.8,-1.4,0] to [70,137.6,0] 0t7z-lpm3-99-@rkz7"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "On the front",
+   "faces": [
+    "lid_seat flat [0,0,1] from [-41.4,40.4,21.6] to [70.6,138.2,21.6] 0t7z-lpm3-8-@wyr6"
+   ],
+   "force": [0,0,"100 N"],
+   "supports": false
+  }
+ ]
+}

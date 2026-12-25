@@ -1,0 +1,11 @@
+partdown 3
+part "E-paper glass" {
+  bought
+  designation ""
+  mass 14 g
+  color "#e9e8e2"
+  // rough: glass size from the maker's pages. It comes glued to the board.
+  sketch plan on xy { glass = rect(90.1 mm, 77 mm) }
+  glass = extrude(plan, 1.2 mm, down: true)
+  frame front = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

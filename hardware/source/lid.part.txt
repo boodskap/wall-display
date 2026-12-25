@@ -1,0 +1,50 @@
+partdown 3
+part "Front with screen window" {
+  use case = part("case.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "ASA"
+  // rough: sizes of a 4.2 inch, 400 x 300 module from its maker's pages. Where the picture sits on
+  // the board is a guess: measure yours and set window_up.
+  param window_w = 86.4 mm in 80..92 mm "Window width"
+  param window_h = 65.2 mm in 60..72 mm "Window height"
+  param window_up = 3 mm in -7..7 mm "Window above the middle of the board"
+  param board_w = 103 mm in 90..110 mm "Width of the screen's board"
+  param board_h = 78.5 mm in 70..90 mm "Height of the screen's board"
+  let left_x = -41.4 mm
+  let wide = case.right_x - left_x
+  let mid_x = (left_x + case.right_x) / 2
+  let tall = case.room + 2.6 mm
+  let mid = 41.2 mm + case.room / 2
+  // Covers the screen's bay, level with the pack's face
+  sketch plan on xy(21.6 mm) { outline = rect(wide, tall, center: [mid_x, 40.6 mm + tall / 2]) }
+  plate = extrude(plan, 2 mm)
+  far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
+  soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
+  // Bevelled, so that the picture reads from the side and in low light
+  sketch window_plan on xy(23.6 mm) { window = rect(window_w, window_h, center: [mid_x, mid + window_up], corner: 1.5 mm) }
+  window = cut(window_plan, depth: 2 mm)
+  window_bevel = chamfer(edges(plate.top, window.walls), 1.4 mm)
+  // Rails that keep the board from sliding sideways
+  sketch rails_plan on xy(18.6 mm) {
+    a = rect(1.2 mm, 60 mm, center: [mid_x - board_w / 2 - 1.1 mm, mid])
+    b = rect(1.2 mm, 60 mm, center: [mid_x + board_w / 2 + 1.1 mm, mid])
+  }
+  rails = extrude(rails_plan, 3 mm)
+  // Bosses for the four clips, above and below the board
+  let up = board_h / 2 + 4.1 mm
+  let boss_at = [[mid_x - 36 mm, mid - up], [mid_x + 36 mm, mid - up], [mid_x - 36 mm, mid + up], [mid_x + 36 mm, mid + up]]
+  sketch boss_plan on xy(18.5 mm) { bosses = repeat(circle(d: 6 mm), at: boss_at) }
+  bosses = extrude(boss_plan, 3.1 mm)
+  boss_pilots = hole(bosses.bottom, at: [[mid_x - 36 mm, up - mid], [mid_x + 36 mm, up - mid], [mid_x - 36 mm, 0 - up - mid], [mid_x + 36 mm, 0 - up - mid]], d: 2.1 mm, depth: 4.2 mm)
+  screws = hole(plate.top, at: [[left_x + 5.3 mm, 44.5 mm], [case.right_x - 5.3 mm, 44.5 mm], [left_x + 5.3 mm, 37.9 mm + case.room], [case.right_x - 5.3 mm, 37.9 mm + case.room]], d: 2.8 mm, countersink_d: 5 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // The glass lies against the inside of this plate
+  frame screen_seat = place(origin: [mid_x, mid, 21.6 mm], z: [0, 0, 1])
+  frame clip_a = place(origin: [mid_x - 36 mm, mid - up, 18.5 mm], z: [0, 0, 1])
+  frame clip_b = place(origin: [mid_x + 36 mm, mid - up, 18.5 mm], z: [0, 0, 1])
+  frame clip_c = place(origin: [mid_x - 36 mm, mid + up, 18.5 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame clip_d = place(origin: [mid_x + 36 mm, mid + up, 18.5 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame print_bed = place(plate.top, at: [0, 0 - mid])
+}

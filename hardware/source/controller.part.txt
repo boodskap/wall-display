@@ -1,0 +1,19 @@
+partdown 3
+part "Controller" {
+  bought
+  designation "Seeed XIAO ESP32C3, with its Wi-Fi antenna"
+  mass 4 g
+  color "#20242a"
+  // rough: outline from the maker's stated size, 21 x 17.8 mm
+  sketch plan on xy { board = rect(21 mm, 17.8 mm, corner: 1.5 mm) }
+  board = extrude(plan, 1.2 mm)
+  sketch usb_plan on board.top { usb = rect(7.4 mm, 9 mm, center: [-8.3 mm, 0]) }
+  usb = extrude(usb_plan, 3.2 mm)
+  sketch can_plan on board.top { can = rect(9 mm, 11 mm, center: [3.5 mm, 0]) }
+  can = extrude(can_plan, 1.6 mm)
+  color usb.sides "#c9ccd0"
+  color usb.top "#c9ccd0"
+  color can.top "#b9bec4"
+  color can.sides "#b9bec4"
+  frame foot = place(board.bottom, at: [0, 0])
+}
