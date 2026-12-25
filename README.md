@@ -241,6 +241,12 @@ To charge, turn the bar to the side, push the latch at the pack's end toward the
 - **Readings cross your home network unencrypted** and without a password. Anybody on your Wi-Fi can read them, or pretend to be the receiver.
 - **Small parts and magnets.** Keep the opened display and loose contacts away from small children.
 
+## Packaging
+
+![The open box from above, with the wall display and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 235 x 170 x 90 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 It is meant as a starting point that a company can take further.
@@ -262,6 +268,7 @@ It is meant as a starting point that a company can take further.
 | [`hardware`](hardware) | STL, 3MF and STEP files, the circuit board in `pcb`, and the source of the 3D model and its strength tests in `source` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
