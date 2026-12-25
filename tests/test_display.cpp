@@ -6,7 +6,9 @@
 #include <sstream>
 #include <stdlib.h>
 #include <string>
+#include <vector>
 
+#include "../firmware/wall_display/epaper.h"
 #include "../firmware/wall_display/picture.h"
 #include "../firmware/wall_display/receiver_answer.h"
 #include "check.h"
@@ -144,6 +146,70 @@ void testPauses() {
   CHECK(pauseMinutes(240, true, 9) == 480);
 }
 
+// Behaves as the controller's data sheet says, as far as the driver needs it.
+struct FakeScreen {
+  bool there = true, stuck = false;
+  bool asleep = false, inReset = false;
+  uint32_t busyFor = 0, waited = 0;
+  uint8_t now = 0;
+  size_t place = 0;
+  int refreshes = 0;
+  std::vector<uint8_t> values, black = std::vector<uint8_t>(15000), red = black, shown = black;
+
+  void begin() {}
+  void reset(bool low) {
+    if (inReset && !low) { asleep = false; busyFor = 5; }
+    inReset = low;
+  }
+  void command(uint8_t c) {
+    if (asleep || inReset) return;
+    CHECK(!there || busyFor == 0 || stuck);  // it hears nothing while it is busy
+    now = c;
+    values.clear();
+    if (c == 0x12) busyFor = 5;
+    if (c == 0x20) { CHECK(update == 0xF7); CHECK(black == red); shown = black; refreshes++; busyFor = 4000; }
+  }
+  void data(const uint8_t* d, size_t n) {
+    if (asleep || inReset) return;
+    for (size_t i = 0; i < n; i++) {
+      if (now == 0x24 || now == 0x26) {
+        CHECK(place < 15000);
+        if (place < 15000) (now == 0x24 ? black : red)[place++] = d[i];
+        continue;
+      }
+      values.push_back(d[i]);
+    }
+    if (now == 0x4F) { CHECK(values == std::vector<uint8_t>({0, 0})); place = 0; }
+    if (now == 0x01) CHECK(values[0] + values[1] * 256 == 299);
+    if (now == 0x44) CHECK(values == std::vector<uint8_t>({0, 49}));
+    if (now == 0x45) CHECK(values[2] + values[3] * 256 == 299);
+    if (now == 0x22) update = values[0];
+    if (now == 0x10) asleep = true;
+  }
+  bool busy() { return there && (stuck || busyFor > 0); }
+  void wait(uint32_t ms) { waited += ms; busyFor = busyFor > ms ? busyFor - ms : 0; }
+  uint8_t update = 0;
+};
+
+void testScreen() {
+  std::vector<uint8_t> image(15000);
+  for (size_t i = 0; i < image.size(); i++) image[i] = static_cast<uint8_t>(i * 7 + i / 50);
+  FakeScreen fake;
+  EPaper<FakeScreen> screen(fake);
+  CHECK(screen.show(image.data()));
+  CHECK(fake.shown == image && fake.asleep && fake.refreshes == 1);
+  image[0] ^= 0xFF;
+  CHECK(screen.show(image.data()));  // wakes it again
+  CHECK(fake.shown == image && fake.asleep && fake.refreshes == 2);
+  // No screen, or one that hangs, is noticed and does not hold the display up
+  FakeScreen none;
+  none.there = false;
+  CHECK(!EPaper<FakeScreen>(none).show(image.data()) && none.waited < 2000);
+  FakeScreen hangs;
+  hangs.stuck = true;
+  CHECK(!EPaper<FakeScreen>(hangs).show(image.data()) && hangs.waited < 25000);
+}
+
 Adafruit_GFX paper;
 Picture<Adafruit_GFX> picture(paper, 0, 1);
 
@@ -192,6 +258,7 @@ int main() {
   testOrder(*h);
   testBadAnswers(answer);
   testPauses();
+  testScreen();
   drawAll(*h);
   CHECK(sizeof(Home) < 7000);  // it must fit into the 8 kB that stay on while the chip sleeps
   printf(failures ? "%d checks failed\n" : "The display's tests passed. Its pictures are in tests/build.\n", failures);

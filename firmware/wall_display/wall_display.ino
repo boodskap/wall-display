@@ -7,11 +7,11 @@
 // until when it is valid, every reading says how old it is, and old readings are never shown large.
 //
 // home_view.h decides what is said, picture.h draws it, receiver_answer.h reads the receiver's
-// answer, setup_page.h is the page for the phone. All of them but the last are tested on a computer.
+// answer, epaper.h drives the screen, setup_page.h is the page for the phone. All of them but the
+// last are tested on a computer.
 #include <Arduino.h>
-#include <GxEPD2_BW.h>
+#include <Adafruit_GFX.h>
 #include <HTTPClient.h>
-#include <SPI.h>
 #include <WiFi.h>
 #include <driver/gpio.h>
 #include <esp_sleep.h>
@@ -19,17 +19,15 @@
 #include <esp_task_wdt.h>
 
 #include "config.h"
+#include "epaper.h"
 #include "home_view.h"
 #include "picture.h"
 #include "receiver_answer.h"
+#include "screen_wires.h"
 #include "setup_page.h"
 
-// For Waveshare's 4.2 inch module version 2 and Good Display's GDEY042T81. The older version 1 has
-// another chip: use GxEPD2_420 there.
-using Panel = GxEPD2_420_GDEY042T81;
-using Screen = GxEPD2_BW<Panel, Panel::HEIGHT>;
-Screen screen(Panel(PIN_SCREEN_CS, PIN_SCREEN_DC, PIN_SCREEN_RESET, PIN_SCREEN_BUSY));
-Picture<Screen> picture(screen, GxEPD_BLACK, GxEPD_WHITE);
+GFXcanvas1 paper(400, 300);  // the picture in memory, 15 kB
+Picture<GFXcanvas1> picture(paper, 0, 1);
 Settings settings;
 
 // Stays in memory while the chip sleeps, but not when the battery pack is taken out.
@@ -88,14 +86,12 @@ uint16_t readBatteryMv() {
 
 template <typename Draw>
 void show(Draw draw) {
-  SPI.begin(PIN_SCREEN_CLOCK, -1, PIN_SCREEN_DATA, -1);
-  screen.init(0, true, 10, false);
-  screen.setRotation(0);
-  screen.setFullWindow();
   picture.begin();
   draw();
-  screen.display(false);  // a full refresh, which leaves no shadows of the last picture
-  screen.hibernate();
+  ScreenWires wires;
+  EPaper<ScreenWires> screen(wires);
+  // Once more if it failed. After that the old picture stays, and it says until when it was valid.
+  for (int attempt = 0; attempt < 2 && !screen.show(paper.getBuffer()); attempt++) {}
 }
 
 // ---------- Asking the receiver ----------

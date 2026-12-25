@@ -65,7 +65,7 @@ About **₹4,830** before delivery. Prices were on Indian shops' pages in Decemb
 | About 125 g of PETG filament | 150 (est.) |
 | Wire, heat-shrink tube, mounting tape, epoxy | 80 (est.) |
 
-**Which screens fit:** the program is for the black and white version 2 (controller SSD1683). For the older version 1, change one line near the top of [`wall_display.ino`](firmware/wall_display/wall_display.ino). Three-colour modules, marked "B", do not work with it. A bare panel, such as Good Display's [GDEY042T81](https://evelta.com/4-2-inch-400x300-e-ink-screen-e-paper-display-black-white/) at about ₹1,660, is cheaper but needs its own driver board and a changed front.
+**Which screens fit:** the program is for the black and white version 2 (controller SSD1683). The older version 1 has another controller and does not work with it. Neither do three-colour modules, marked "B". A bare panel, such as Good Display's [GDEY042T81](https://evelta.com/4-2-inch-400x300-e-ink-screen-e-paper-display-black-white/) at about ₹1,660, is cheaper but needs its own driver board and a changed front.
 
 ## Printing
 
@@ -112,7 +112,7 @@ The program loads from the Arduino IDE over USB-C. **Keep the battery pack out w
 
 1. In Preferences, add this board address: `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
 2. In Boards Manager, install **esp32 by Espressif Systems**. We used 3.3.13.
-3. In Library Manager, install **GxEPD2** 1.6.9, **ArduinoJson** 7.4.2 and **U8g2_for_Adafruit_GFX** 1.8.0, with everything that they ask for.
+3. In Library Manager, install **ArduinoJson** 7.4.2, **Adafruit GFX Library** 2.0.1 and **U8g2_for_Adafruit_GFX** 1.8.0, with everything that they ask for.
 4. Open `firmware/wall_display`, choose **XIAO_ESP32C3**, and upload.
 
 The display sleeps most of the time, and then the computer does not see it. Hold the XIAO's small BOOT button while you plug the cable in, and upload.
@@ -205,7 +205,7 @@ It is meant as a starting point that a company can take further.
 
 | Folder | What is in it |
 |---|---|
-| [`firmware/wall_display`](firmware/wall_display) | The program. `home_view.h` decides what is said, `picture.h` draws it. `sensor_link.h` is shared with other sensor products and comes from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
+| [`firmware/wall_display`](firmware/wall_display) | The program. `home_view.h` decides what is said, `picture.h` draws it, and `epaper.h` is our own driver for the screen. `sensor_link.h` is shared with other sensor products and comes from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`gateway`](gateway) | The bridge for LoRaWAN sensors |
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model and its strength tests in `source` |
 | [`docs`](docs) | Wiring diagram and pictures |
@@ -213,4 +213,14 @@ It is meant as a starting point that a company can take further.
 
 ## License
 
-[MIT](LICENSE). The program uses libraries with their own licenses: [GxEPD2](https://github.com/ZinggJM/GxEPD2) is under the **GPL 3.0**, so a program that contains it has to be passed on under the GPL's terms, with its source. A company that wants to keep its program closed needs another driver for the screen. [ArduinoJson](https://github.com/bblanchon/ArduinoJson) is MIT, and [Adafruit GFX](https://github.com/adafruit/Adafruit-GFX-Library) and [U8g2_for_Adafruit_GFX](https://github.com/olikraus/U8g2_for_Adafruit_GFX) are BSD.
+[MIT](LICENSE), also for the screen's driver, which we wrote ourselves. Its commands and values are those of [Waveshare's example](https://github.com/waveshareteam/e-Paper), which may be used freely.
+
+If you pass on the finished program, keep to these licenses too. None of them asks you to publish your own code:
+
+| Used | License |
+|---|---|
+| [ArduinoJson](https://github.com/bblanchon/ArduinoJson) | MIT |
+| [Adafruit GFX](https://github.com/adafruit/Adafruit-GFX-Library), [U8g2_for_Adafruit_GFX](https://github.com/olikraus/U8g2_for_Adafruit_GFX) | BSD. The Helvetica fonts in it carry Adobe's and DEC's own free license. Name them all in your documentation |
+| [Arduino core for the ESP32](https://github.com/espressif/arduino-esp32) | **LGPL 2.1.** You have to let your customers replace this part, which usually means giving them the object files to link again. A company that does not want that can move the program to Espressif's ESP-IDF, which is under Apache 2.0 |
+
+This is our reading and not legal advice.
