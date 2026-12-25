@@ -161,7 +161,7 @@ It adds two things to the hand wiring: a transistor (Q1) that keeps a battery wi
 The program loads from the Arduino IDE over USB-C. **Keep the battery pack out while the USB cable is in,** and fit the Wi-Fi antenna first.
 
 1. In Preferences, add this board address: `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
-2. In Boards Manager, install **esp32 by Espressif Systems**. We used 3.3.13.
+2. In Boards Manager, install **esp32 by Espressif Systems**. The program compiles with 3.3.13 and 4.0.0.
 3. In Library Manager, install **ArduinoJson** 7.4.2, **Adafruit GFX Library** 2.0.1 and **U8g2_for_Adafruit_GFX** 1.8.0, with everything that they ask for.
 4. Open `firmware/wall_display`, choose **XIAO_ESP32C3**, and upload.
 

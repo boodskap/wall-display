@@ -45,6 +45,9 @@ struct Kept {
 };
 RTC_DATA_ATTR Kept kept;
 
+// Said here already, because the Arduino IDE leaves out the "noreturn" when it declares all functions.
+[[noreturn]] void sleepFor(uint32_t minutes);
+
 int64_t secondsNow() { return static_cast<int64_t>(time(nullptr)); }
 bool clockGood() { return kept.clockSetAt > 0 && secondsNow() - kept.clockSetAt < CLOCK_GOOD_FOR_S; }
 
@@ -69,7 +72,13 @@ uint16_t readBatteryMv() {
   gpio_pullup_en(static_cast<gpio_num_t>(PIN_BUTTON));
   gpio_pulldown_dis(static_cast<gpio_num_t>(PIN_BUTTON));
   // With a button that is stuck, only the timer ends the sleep.
-  if (digitalRead(PIN_BUTTON) == HIGH) esp_deep_sleep_enable_gpio_wakeup(1ULL << PIN_BUTTON, ESP_GPIO_WAKEUP_GPIO_LOW);
+  if (digitalRead(PIN_BUTTON) == HIGH) {
+#if ESP_IDF_VERSION_MAJOR >= 6  // the ESP32 package from version 4 on
+    esp_sleep_enable_gpio_wakeup_on_hp_periph_powerdown(1ULL << PIN_BUTTON, ESP_GPIO_WAKEUP_GPIO_LOW);
+#else
+    esp_deep_sleep_enable_gpio_wakeup(1ULL << PIN_BUTTON, ESP_GPIO_WAKEUP_GPIO_LOW);
+#endif
+  }
   if (minutes) esp_sleep_enable_timer_wakeup(static_cast<uint64_t>(minutes) * 60000000ULL);
   // Keeps the screen's controller asleep too: a floating reset pin could wake it.
   for (const int pin : {PIN_SCREEN_RESET, PIN_SCREEN_CS}) {
