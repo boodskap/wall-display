@@ -2,12 +2,14 @@
 
 A battery-powered screen for the wall that shows what your home's sensors say: how full the tank is, how many days of gas are left, whether water leaks. It always shows **how old each reading is**, so a sensor that has gone silent does not look fine. You can print and build it yourself, and take the battery pack out to charge it from any USB charger.
 
-![The wall display: an e-paper screen with four sensors, a red button on top and a blue battery pack below](docs/images/display.png)
+![The wall display: an e-paper screen with four sensors, a red button on top, and a blue battery pack below, held by a turning bar](docs/images/display.png)
 
-It reads from the [LoRa Receiver](https://github.com/boodskap/lora-receiver) over your home Wi-Fi. The receiver can also pass the readings on to [Boodskap](https://boodskap.io), an IoT platform. The case is 112 × 140 × 24 mm.
+It reads from the [LoRa Receiver](https://github.com/boodskap/lora-receiver) over your home Wi-Fi. The receiver can also pass the readings on to [Boodskap](https://boodskap.io), an IoT platform. The case is 112 × 142 × 24 mm, and 6 mm deeper at the bar that holds the battery pack.
 
 > [!IMPORTANT]
 > This is a proof of concept, not a finished product. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
+>
+> **Do not use print files from before 25 December 2026, 17:30 UTC.** Their battery pack had no holes for its screws and too weak a latch. You can tell the old set by its missing `pack_lock.stl`. Print all parts from one version.
 >
 > **It is not an alarm.** It makes no sound, and what it shows can be half an hour behind. Do not rely on it for smoke, gas, carbon monoxide, flooding or anybody's health.
 
@@ -41,7 +43,7 @@ The clock comes from the internet. Without it, the top line says "Ages count fro
 
 ## How it fits together
 
-![Cutaway of the wall display on a wall: the screen in the front, the button and the controller behind it, and the battery pack below](docs/images/cutaway.png)
+![Cutaway of the wall display on a wall: the screen in the front, the button and the controller behind it, and the battery pack below with a turning bar over it](docs/images/cutaway.png)
 
 ![Exploded view of the wall display with every part named](docs/images/exploded.png)
 
@@ -49,7 +51,7 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 
 ## Parts and cost
 
-About **₹4,830** before delivery. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The screen is most of it. The home receiver is separate and costs about ₹3,100.
+About **₹4,840** before delivery. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The screen is most of it. The home receiver is separate and costs about ₹3,100.
 
 | Part | About ₹ |
 |---|---|
@@ -60,9 +62,9 @@ About **₹4,830** before delivery. Prices were on Indian shops' pages in Decemb
 | TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)) | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | 2 resistors 220 kΩ, ¼ W | 5 (est.) |
-| Screws M2.5: 4 countersunk × 8 mm (front), 4 pan head × 6 mm (clips), 3 pan head × 8 mm (pack) | 40 (est.) |
+| Screws M2.5: 4 countersunk × 8 mm (front), 4 pan head × 6 mm (clips), 3 pan head × 8 mm (pack). One M3 × 16 mm pan head for the turning bar | 45 (est.) |
 | 4 wall screws of 4 mm with a flat-bottomed head up to 8 mm wide, with plugs | 20 (est.) |
-| About 125 g of PETG filament | 150 (est.) |
+| About 130 g of PETG filament | 155 (est.) |
 | Wire, heat-shrink tube, mounting tape, epoxy | 80 (est.) |
 
 **Which screens fit:** the program is for the black and white version 2 (controller SSD1683). The older version 1 has another controller and does not work with it. Neither do three-colour modules, marked "B". A bare panel, such as Good Display's [GDEY042T81](https://evelta.com/4-2-inch-400x300-e-ink-screen-e-paper-display-black-white/) at about ₹1,660, is cheaper but needs its own driver board and a changed front.
@@ -81,10 +83,24 @@ PETG or ASA, 0.2 mm layers. Nothing needs supports, and the files already lie th
 | `clip_print_4.stl` | 4 | 4 walls, 60% |
 | `pack_shell.stl` | 1 | 4 walls, 30% |
 | `pack_cover.stl` | 1 | 4 walls, 60% |
+| `pack_lock.stl`, the turning bar | 1 | 4 walls, 60% |
 
 [`wall_display_plate_1.3mf`](hardware/wall_display_plate_1.3mf) and [`wall_display_plate_2.3mf`](hardware/wall_display_plate_2.3mf) hold all of them with these settings, and [`wall_display.step`](hardware/wall_display.step) is for changing them in a CAD program. The pack is the same as in our other indoor sensors.
 
-**Strength.** We simulated the printed case in PETG at 40 °C, held by all four wall screws. Pulled off the wall with 100 N (about 10 kg), it has 2.8 times the strength it needs. Pushed down with 100 N, 2.6 times. Carrying 5 N, about twice its own weight, for ten years, 9 times. A simulation is not a physical test, and it does not judge the screws, the plugs or your wall. A badly printed case could break at a 100 N pull or push. Pull firmly at the first one before you trust it, and do not hang it above a bed.
+### Will it hold?
+
+We simulated the printed parts in PETG at 40 °C, with the case held by all four wall screws. The number says how many times the load a part would carry before it gives way. We aimed for at least 2.
+
+| Load | Weakest part | Times |
+|---|---|---|
+| 10 kg pull at the front, away from the wall | case | 3.1 |
+| 10 kg push down on the front | case | 2.9 |
+| Over twice its own weight, for ten years | case | 10 |
+| 2 kg pull at the pack, bar closed | case at the bar / bar | 3.9 / 4.2 |
+| 2 kg pull at the pack, bar open | case at the tabs / pack tabs / pack cover | 2.1 / 2.4 / 2.6 |
+| Pressing the latch to let the pack out | pack shell | 2.1 |
+
+These are computer estimates, not a test. They leave out the screws, the plugs, your wall, a fall, wear, and places hotter than 40 °C. A poor print can be less than half as strong. Pull firmly at the first one before you trust it, and do not hang it above a bed.
 
 ## Wiring
 
@@ -123,11 +139,12 @@ The display sleeps most of the time, and then the computer does not see it. Hold
 2. Solder the charger board's wires while the cell is **not** connected: OUT+ and OUT− to the flat half of the contacts. Finish all soldering in the pack before the cell goes in. Then connect the cell, red to B+ and black to B−. Keep its bare wires apart all the time, and do not solder onto the cell itself.
 3. **Check with a meter before you glue the pack's contacts:** plus must meet plus, and the magnets must attract. The other way round destroys the board. Let this half find its place on the other one, and then glue it. Screw on the pack's cover. Take the pack out again.
 4. Solder the XIAO's battery wires, the two resistors, the button and the screen's cable. Cover every bare joint with heat-shrink tube.
-5. Load the program, unplug the USB cable, put the pack in, and try everything on the table.
+5. Load the program, unplug the USB cable, connect the pack by its contacts, and try everything on the table.
 6. Lay the front face down. Put the screen in, with its glass toward the window, and hold it with the four clips and the 6 mm screws. Tighten them only until the board no longer moves, because **the glass breaks easily.** Longer screws would come out at the front.
 7. Fix the button in the hole at the top. Stick the XIAO to the floor with thick mounting tape, away from the wall screws, and the antenna flat to a side wall.
 8. Take the pack out. Drive **all four** wall screws through the back into plugs: two in the upper bay and two behind the pack. Check for pipes and cables in the wall first. Their heads must not touch a wire, so put a piece of tape over the upper two.
-9. Screw on the front. Put the pack's two tabs into the slots, and press the other end down until it clicks.
+9. Screw on the front. Fix the turning bar on it with the M3 × 16 screw, just tight enough that it still turns by hand but does not turn by itself.
+10. Turn the bar to the side, below the screen. Put the pack's two tabs into the slots, and press the other end down until it clicks. **Turn the bar over the pack.**
 
 Hang it indoors, dry, out of direct sun, and away from the stove.
 
@@ -174,7 +191,7 @@ If the network server is in the cloud, it has to reach your computer from outsid
 
 This is **calculated and not measured:** about 0.19 mAh for each update and 1.3 mAh a day asleep, from 1500 usable mAh. A weak Wi-Fi signal, many presses of the button and an ageing cell shorten it. The current while asleep is the least certain number, so measure it first.
 
-To charge, push the latch at the pack's end toward the pack, lift that end, and connect any 5 V USB charger to the pack's USB-C socket. A full charge takes about two hours. The screen keeps its old picture meanwhile. After you put the pack back, it starts by itself.
+To charge, turn the bar to the side, push the latch at the pack's end toward the pack, lift that end, and connect any 5 V USB charger to the pack's USB-C socket. A full charge takes about two hours. The screen keeps its old picture meanwhile. Put the pack back until it clicks, and **turn the bar over it again.** The display then starts by itself.
 
 > [!WARNING]
 > - Charge the pack where you can see it, on a hard surface, at room temperature, and never beside a gas cylinder. Its charger board gets warm, so keep the slots open.

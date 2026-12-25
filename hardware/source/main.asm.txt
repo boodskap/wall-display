@@ -13,10 +13,12 @@ assembly "Wall display" {
   use button = part("button.part")
   use pack = part("pack.part")
   use cover = part("cover.part")
+  use lock = part("lock.part")
   use cell = part("cell.part")
   use charger = part("charger.part")
   param lift = 0 deg in 0..60 deg "Tip the pack out"
   param slide = 0 mm in 0..60 mm "Then slide it off the hinge"
+  param turn = 0 deg in 0..90 deg "Turn the pack's lock aside"
   param open = 0 mm in 0..60 mm "Raise the front with the screen"
   frame lid_at = place(origin: [0, 0, open], z: [0, 0, 1])
   joint lid_on = fixed(lid_at, lid.home, same_way: true)
@@ -27,6 +29,9 @@ assembly "Wall display" {
   joint clip_b_on = fixed(lid.clip_b, clip_b.top, same_way: true)
   joint clip_c_on = fixed(lid.clip_c, clip_c.top, same_way: true)
   joint clip_d_on = fixed(lid.clip_d, clip_d.top, same_way: true)
+  // The bar turns to the left, below the screen
+  frame lock_at = place(origin: [6 mm, 45.8 mm, 23.6 mm + open], z: [0, 0, 1], x: [cos(turn), 0 - sin(turn), 0])
+  joint lock_on = fixed(lock_at, lock.seat, same_way: true)
   joint button_in = fixed(case.button_seat, button.seat)
   frame controller_at = place(origin: [45 mm, 68 mm, 3 mm], z: [0, 0, 1])
   joint controller_in = fixed(controller_at, controller.foot)

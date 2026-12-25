@@ -1,37 +1,171 @@
 {
  "model": "model.json",
  "out": "docs/images",
- "looks": {"case": "white", "lid": "white", "clip_*": "teal", "screen": "pcb", "glass": "#e9e8e2", "ink": "black", "pack": "blue", "cover": "blue", "cell": "lipo", "charger": "board", "controller": "board", "button": "red"},
+ "looks": {
+  "case": "white",
+  "lid": "white",
+  "clip_*": "teal",
+  "screen": "pcb",
+  "glass": "#e9e8e2",
+  "ink": "black",
+  "pack": "blue",
+  "cover": "blue",
+  "cell": "lipo",
+  "charger": "board",
+  "controller": "board",
+  "button": "red",
+  "lock": "teal"
+ },
  "cutaway": {
-  "turn": {"x": 90},
-  "cut": ["lid", "glass", "screen", "ink", "pack", "clip_*"],
-  "plane": {"axis": "x", "at": 24, "remove": "+"},
-  "view": [0.45, -1, 0.35],
-  "scene": [{"name": "wall", "box": [190, 210, 6], "at": [14.6, 68, -3], "look": "wall"}],
+  "turn": {
+   "x": 90
+  },
+  "cut": [
+   "lid",
+   "glass",
+   "screen",
+   "ink",
+   "pack",
+   "clip_*"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": 24,
+   "remove": "+"
+  },
+  "view": [
+   0.45,
+   -1,
+   0.35
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     190,
+     210,
+     6
+    ],
+    "at": [
+     14.6,
+     68,
+     -3
+    ],
+    "look": "wall"
+   }
+  ],
   "labels": {
-   "glass": ["E-paper screen", "keeps its last picture"],
-   "controller": ["XIAO ESP32C3", "asks the receiver by Wi-Fi"],
-   "button": ["Button", "next page, or update now"],
-   "pack": ["Battery pack", "snaps out to charge"],
-   "cell": ["LiPo battery", "1800 mAh"],
-   "lid": ["Front", "holds the screen"],
-   "wall": ["Wall", "indoors, in Wi-Fi range"]
+   "glass": [
+    "E-paper screen",
+    "keeps its last picture"
+   ],
+   "controller": [
+    "XIAO ESP32C3",
+    "asks the receiver by Wi-Fi"
+   ],
+   "button": [
+    "Button",
+    "next page, or update now"
+   ],
+   "pack": [
+    "Battery pack",
+    "snaps out to charge"
+   ],
+   "cell": [
+    "LiPo battery",
+    "1800 mAh"
+   ],
+   "lid": [
+    "Front",
+    "holds the screen"
+   ],
+   "wall": [
+    "Wall",
+    "indoors, in Wi-Fi range"
+   ],
+   "lock": [
+    "Turning bar",
+    "keeps the pack in"
+   ]
   }
  },
  "exploded": {
-  "view": [0.6, -1, 0.7],
-  "rows": ["lid", ["ink", "glass", "screen"], ["clip_a", "clip_b", "clip_c", "clip_d"], ["controller", "button"], "pack", ["cell", "charger"], "cover", "case"],
+  "view": [
+   0.6,
+   -1,
+   0.7
+  ],
+  "rows": [
+   "lock",
+   "lid",
+   [
+    "ink",
+    "glass",
+    "screen"
+   ],
+   [
+    "clip_a",
+    "clip_b",
+    "clip_c",
+    "clip_d"
+   ],
+   [
+    "controller",
+    "button"
+   ],
+   "pack",
+   [
+    "cell",
+    "charger"
+   ],
+   "cover",
+   "case"
+  ],
   "labels": {
-   "lid": ["Front", "printed"],
-   "glass": ["E-paper screen", "4.2 inch, 400 x 300"],
-   "clip_b": ["Screen clips", "printed, 4 pieces"],
-   "controller": ["XIAO ESP32C3", "with its Wi-Fi antenna"],
-   "button": ["Push button", "PBS-110"],
-   "pack": ["Battery pack shell", "printed, snaps out"],
-   "cell": ["LiPo battery", "1800 mAh, protected"],
-   "charger": ["Charger board", "TP4056, USB-C"],
-   "cover": ["Battery pack cover", "printed"],
-   "case": ["Case", "printed"]
+   "lid": [
+    "Front",
+    "printed"
+   ],
+   "glass": [
+    "E-paper screen",
+    "4.2 inch, 400 x 300"
+   ],
+   "clip_b": [
+    "Screen clips",
+    "printed, 4 pieces"
+   ],
+   "controller": [
+    "XIAO ESP32C3",
+    "with its Wi-Fi antenna"
+   ],
+   "button": [
+    "Push button",
+    "PBS-110"
+   ],
+   "pack": [
+    "Battery pack shell",
+    "printed, snaps out"
+   ],
+   "cell": [
+    "LiPo battery",
+    "1800 mAh, protected"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C"
+   ],
+   "cover": [
+    "Battery pack cover",
+    "printed"
+   ],
+   "case": [
+    "Case",
+    "printed"
+   ],
+   "lock": [
+    "Turning bar",
+    "printed"
+   ]
   }
  }
 }

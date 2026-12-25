@@ -39,6 +39,8 @@ part "Front with screen window" {
   bosses = extrude(boss_plan, 3.1 mm)
   boss_pilots = hole(bosses.bottom, at: [[mid_x - 36 mm, up - mid], [mid_x + 36 mm, up - mid], [mid_x - 36 mm, 0 - up - mid], [mid_x + 36 mm, 0 - up - mid]], d: 2.1 mm, depth: 4.2 mm)
   screws = hole(plate.top, at: [[left_x + 5.3 mm, 44.5 mm], [case.right_x - 5.3 mm, 44.5 mm], [left_x + 5.3 mm, 37.9 mm + case.room], [case.right_x - 5.3 mm, 37.9 mm + case.room]], d: 2.8 mm, countersink_d: 5 mm)
+  // For the screw of the pack's lock
+  lock_screw = hole(plate.top, at: [[6 mm, 45.8 mm]], d: 3.3 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
   // The glass lies against the inside of this plate
   frame screen_seat = place(origin: [mid_x, mid, 21.6 mm], z: [0, 0, 1])
