@@ -1,0 +1,6 @@
+{
+ "case": "../wall_display.step",
+ "z": 6.0,
+ "ignore": ["Controller"],
+ "add": [{"name": "Plugs on the screen pins, beyond the pin tips", "box": [7.8, 20.4, 2.6], "at": [52.7, 77.0, 7.7]}]
+}

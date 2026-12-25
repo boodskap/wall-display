@@ -8,15 +8,15 @@
  ],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=dk3165p2166136261;axis=z;parts=1q0u4,1,1 23bu6,1,0 4w1e5,1,0 bpv4o,1,1 ebdw2,1,0 gp3ep,1,0 nk2mj,1,1 rvjac,1,0 syq3g,1,0 w3ryk,1,0 yk7b0,1,0 z1rmq,4,0;1q0u4:contact=-39,39,-39,39 0.4,38.8,0.4,38.8 8,11.8,8,11.8;bpv4o:contact=-39,39,-17.4,32.6 0.4,38.8,2.6,36.6 8,11.8,10.2,11.8;nk2mj:contact=-39,39,-39,39 0.4,38.8,0.4,38.8 8,11.8,9.6,11.8;1q0u4:material=PETG;pack.mass + cover.mass + cell.mass + charger.mass @ pack.mass:g1:13.36792 cover.mass:g1:6.132348 cell.mass:g1:36 charger.mass:g1:3 @ pack.mass+cover.mass+cell.mass+charger.mass=58.50027;1q0u4:layout=15900,0,14.6,69.1,11.8,78,38.4,3.8;nk2mj:layout=3160,0,0.1,19.6,16.6,78,38.4,3.8;bpv4o:layout=1700,0,7.6,19.6,15.2,78,38.4,3.8;rvjac:layout=499,0,-28,15.9,18.4,78,38.4,3.8;making=iyvxux;weighed=1gwllsq,jbqc2c 1g40wpr,1pwshzv xtx18p,qhhciq 1ay9t7n,qhhciq;#=1tmssxf",
+  "loads": "source=dryys4a2166136261;axis=z;parts=1q0u4,1,1 23bu6,1,0 4w1e5,1,0 bpv4o,1,1 ebdw2,1,0 gp3ep,1,0 nk2mj,1,1 rvjac,1,0 syq3g,1,0 w3ryk,1,0 yk7b0,1,0 z1rmq,4,0;1q0u4:contact=-39,39,-39,39 0.4,38.8,0.4,38.8 8,12.6,8,12.6;bpv4o:contact=-39,39,-17.4,32.6 0.4,38.8,2.6,36.6 8,12.6,10.2,12.6;nk2mj:contact=-39,39,-39,39 0.4,38.8,0.4,38.8 8,12.6,9.6,12.6;1q0u4:material=PETG;pack.mass + cover.mass + cell.mass + charger.mass @ pack.mass:g1:13.26048 cover.mass:g1:6.131393 cell.mass:g1:36 charger.mass:g1:3 @ pack.mass+cover.mass+cell.mass+charger.mass=58.39187;1q0u4:layout=15900,0,14.6,69.1,11.8,78,38.4,4.6;nk2mj:layout=3160,0,0.1,19.6,16.6,78,38.4,4.6;bpv4o:layout=1700,0,7.6,19.6,15.2,78,38.4,4.6;rvjac:layout=499,0,-28,15.9,18.4,78,38.4,4.6;making=iyvxux;weighed=1gwllsq,jbqc2c 1g40wpr,1pwshzv xtx18p,qhhciq 1ay9t7n,qhhciq;#=16tr92h",
   "touches": "0=1;0:1q0u4=1;1=1;1:1q0u4=1;2=1;2:1q0u4=1;3=1;3:1q0u4=1;3:nk2mj=1",
   "strength": "formed=",
-  "answer": "source=dk3165p2166136261;axis=z;solid=439915053;strength=2274956258;up=[0,0,1];asked=2707660572;seconds=10",
-  "edges": "a1qqvo=x -30.5~-25.5 -39~39 middle min0:-29.4 max0:-26.6,y 32.1~37.1 0.4~38.8 middle min0:33.2 max0:36|screws hole [0,0,1] from [-29.4,33.2,8] to [-26.6,36,9.6] 0t7z-nq4e-179-tfw2-it9q-@p8lg;bw2gwb=x 33.1~38.1 -39~39 middle min0:34.2 max0:37,y 2.1~7.1 0.4~38.8 middle min0:3.2 max0:6|screws hole [0,0,1] from [34.2,3.2,8] to [37,6,9.6] 0t7z-rmna-179-tfw2-pb4s-@qtuz;51tx3n=x 33.1~38.1 -39~39 middle min0:34.2 max0:37,y 32.1~37.1 0.4~38.8 middle min0:33.2 max0:36|screws hole [0,0,1] from [34.2,33.2,8] to [37,36,9.6] 0t7z-9ak9-179-it9q-pb4s-@pldu;1mge3d8=x 38~38 35~38.8 near max:38.8 min:35,y 15~15 8.4~29.6 middle max0:10.4 min1:28.6,z 9.8~9.8 9.8~9.8 near min:9.8 min:9.8|rib flat [0,-0.59,0.81] from [33,7.4,9.6] to [35,10.4,11.8] 0t7z-lpm3-113-@1ilv|rib flat [0,0.59,0.81] from [33,28.6,9.6] to [35,31.6,11.8] 0t7z-lpm3-113-@f7z1"
+  "answer": "source=dryys4a2166136261;axis=z;solid=1687322058;strength=2274956258;up=[0,0,1];asked=448889050;seconds=7",
+  "edges": "a1qqvo=x -30.5~-25.5 -39~39 middle min0:-29.4 max0:-26.6,y 32.1~37.1 0.4~38.8 middle min0:33.2 max0:36|screws hole [0,0,1] from [-29.4,33.2,8] to [-26.6,36,9.6] 0t7z-nq4e-179-tfw2-it9q-@p8lg;bw2gwb=x 33.1~38.1 -39~39 middle min0:34.2 max0:37,y 2.1~7.1 0.4~38.8 middle min0:3.2 max0:6|screws hole [0,0,1] from [34.2,3.2,8] to [37,6,9.6] 0t7z-rmna-179-tfw2-pb4s-@qtuz;51tx3n=x 33.1~38.1 -39~39 middle min0:34.2 max0:37,y 32.1~37.1 0.4~38.8 middle min0:33.2 max0:36|screws hole [0,0,1] from [34.2,33.2,8] to [37,36,9.6] 0t7z-9ak9-179-it9q-pb4s-@pldu;176jpci=x 38.2~38.2 35.6~38.8 near max:38.8 min:35.6,y 11.4~11.4 8.4~29.6 near min:8.4 min0:27.6,z 9.8~9.8 9.8~9.8 near min:9.8 min:9.8|rib flat [0,0.6,0.8] from [34.2,27.6,9.6] to [35.6,31.6,12.6] 0t7z-lpm3-58-@f7z1"
  },
  "partBox": [
   [-39,0.4,8],
-  [39,38.8,11.8]
+  [39,38.8,12.6]
  ],
  "partUp": [0,0,1],
  "down": [0,-1,0],
@@ -58,9 +58,9 @@
   {
    "name": "Catch pulled",
    "faces": [
-    "edge flat [0,0,1] from [35,8.4,9.8] to [38.8,29.6,9.8] 0t7z-lpm3-100-@5pqr"
+    "edge flat [0,0,1] from [35.6,8.4,9.8] to [38.8,29.6,9.8] 0t7z-lpm3-100-@5pqr"
    ],
-   "spot": ["38 mm","15 mm","9.8 mm"],
+   "spot": ["38.2 mm","11.4 mm","9.8 mm"],
    "force": [0,0,"-20 N"]
   }
  ]

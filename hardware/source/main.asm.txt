@@ -33,7 +33,7 @@ assembly "Wall display" {
   frame lock_at = place(origin: [6 mm, 45.8 mm, 23.6 mm + open], z: [0, 0, 1], x: [cos(turn), 0 - sin(turn), 0])
   joint lock_on = fixed(lock_at, lock.seat, same_way: true)
   joint button_in = fixed(case.button_seat, button.seat)
-  frame controller_at = place(origin: [45 mm, 68 mm, 3 mm], z: [0, 0, 1])
+  frame controller_at = place(origin: [16 mm, 77 mm, 3 mm], z: [0, 0, 1])
   joint controller_in = fixed(controller_at, controller.foot)
   // The pack tips about its lower edge at the hinge end
   frame hinge_case = place(origin: [-39 mm + slide * cos(lift), 0, 8 mm + slide * sin(lift)], z: [sin(0 deg - lift), 0, cos(lift)], x: [cos(lift), 0, sin(lift)])

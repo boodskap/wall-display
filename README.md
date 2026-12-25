@@ -9,7 +9,7 @@ It reads from the [LoRa Receiver](https://github.com/boodskap/lora-receiver) ove
 > [!IMPORTANT]
 > This is a proof of concept, not a finished product. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
 >
-> **Do not use print files from before 25 December 2026, 17:30 UTC.** Their battery pack had no holes for its screws and too weak a latch. You can tell the old set by its missing `pack_lock.stl`. Print all parts from one version.
+> **Do not use print files from before 25 December 2026, 17:45 UTC.** Their battery pack had no holes or too shallow ones for its screws, and its latch was too weak. In the new case, four small posts stand in the upper bay. Print all parts from one version.
 >
 > **It is not an alarm.** It makes no sound, and what it shows can be half an hour behind. Do not rely on it for smoke, gas, carbon monoxide, flooding or anybody's health.
 
@@ -61,13 +61,15 @@ About **₹4,840** before delivery. Prices were on Indian shops' pages in Decemb
 | LiPo cell 103450, 3.7 V 1800 mAh, with protection board ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
 | TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)) | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
-| 2 resistors 220 kΩ, ¼ W | 5 (est.) |
+| 2 resistors 220 kΩ, ¼ W (the circuit board has its own) | 5 (est.) |
 | Screws M2.5: 4 countersunk × 8 mm (front), 4 pan head × 6 mm (clips), 3 pan head × 8 mm (pack). One M3 × 16 mm pan head for the turning bar | 45 (est.) |
 | 4 wall screws of 4 mm with a flat-bottomed head up to 8 mm wide, with plugs | 20 (est.) |
 | About 130 g of PETG filament | 155 (est.) |
 | Wire, heat-shrink tube, mounting tape, epoxy | 80 (est.) |
 
 **Which screens fit:** the program is for the black and white version 2 (controller SSD1683). The older version 1 has another controller and does not work with it. Neither do three-colour modules, marked "B". A bare panel, such as Good Display's [GDEY042T81](https://evelta.com/4-2-inch-400x300-e-ink-screen-e-paper-display-black-white/) at about ₹1,660, is cheaper but needs its own driver board and a changed front.
+
+The [circuit board](#circuit-board), if you use it, comes on top. It needs its own small parts and four M2 × 5 mm screws. We have no price for it yet.
 
 ## Printing
 
@@ -94,11 +96,11 @@ We simulated the printed parts in PETG at 40 °C, with the case held by all four
 | Load | Weakest part | Times |
 |---|---|---|
 | 10 kg pull at the front, away from the wall | case | 3.1 |
-| 10 kg push down on the front | case | 2.9 |
+| 10 kg push down on the front | case | 3.0 |
 | Over twice its own weight, for ten years | case | 10 |
-| 2 kg pull at the pack, bar closed | case at the bar / bar | 3.9 / 4.2 |
+| 2 kg pull at the pack, bar closed | case at the bar / bar | 4.0 / 4.2 |
 | 2 kg pull at the pack, bar open | case at the tabs / pack tabs / pack cover | 2.1 / 2.4 / 2.6 |
-| Pressing the latch to let the pack out | pack shell | 2.1 |
+| Pressing the latch to let the pack out | pack shell | 3.0 |
 
 These are computer estimates, not a test. They leave out the screws, the plugs, your wall, a fall, wear, and places hotter than 40 °C. A poor print can be less than half as strong. Pull firmly at the first one before you trust it, and do not hang it above a bed.
 
@@ -122,6 +124,38 @@ Also as a [PDF to print](docs/wiring_diagram.pdf).
 | 3V3 | Screen VCC. **Never the 5V pin** |
 | GND | Screen GND |
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the XIAO on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The XIAO is the same bought one, and the program does not change.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+It adds two things to the hand wiring: a transistor (Q1) that keeps a battery with swapped wires away from the XIAO, and two capacitors at the screen's supply.
+
+| In [`hardware/pcb`](hardware/pcb) | For |
+|---|---|
+| [`wall_display_gerbers.zip`](hardware/pcb/fabrication/wall_display_gerbers.zip) | The board maker. Order 2 layers, 1.6 mm, lead-free finish. The size is 48 × 33 mm |
+| [`wall_display_parts_list.csv`](hardware/pcb/fabrication/wall_display_parts_list.csv), [`wall_display_placement.csv`](hardware/pcb/fabrication/wall_display_placement.csv) | Having the small parts fitted. Shop part numbers are left empty: choose them, and check each part's direction in the maker's preview |
+| [Schematic](hardware/pcb/fabrication/wall_display_schematic.pdf), [assembly drawing](hardware/pcb/fabrication/wall_display_assembly_drawing.pdf) | Building and reviewing |
+| `wall_display.kicad_pro` | Changing it in KiCad 9. `board.py` is the short description that we made it from, and is not needed for that |
+
+| Plug | What goes there |
+|---|---|
+| BATTERY (JST PH, 2 pins) | The wires from the case's half of the contacts |
+| BUTTON (JST XH, 2 pins) | The button, either way round |
+| SCREEN (8 pins) | The screen's cable, one plug on each pin. **Match the names on the board with those on the screen, not the wire colors** |
+
+1. Solder the small parts, then the two sockets and the row of pins.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on, USB socket toward the edge with C1 and C2, with the wires through the two inner holes marked + and −. Check that they touch nothing else. Solder the 14 pins and the two wires, and cut everything under the board to 2 mm.
+3. Check with a meter that BATTERY + and −, and VCC and GND of the screen, are not joined.
+4. Give it power from USB first, without the battery, and load the program. Unplug USB. Check with a meter that plus of the battery wire meets + on the board, and only then plug it in. A swapped battery and USB together can still harm the cell.
+5. Put in the upper wall screws first. Then fix the board on its four posts with M2 × 5 mm screws, with the BATTERY socket to the left.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Keep the battery pack out while the USB cable is in,** and fit the Wi-Fi antenna first.
@@ -138,10 +172,10 @@ The display sleeps most of the time, and then the computer does not see it. Hold
 1. Glue the spring half of the contacts into the tower in the case, with its wires led through the opening into the upper bay.
 2. Solder the charger board's wires while the cell is **not** connected: OUT+ and OUT− to the flat half of the contacts. Finish all soldering in the pack before the cell goes in. Then connect the cell, red to B+ and black to B−. Keep its bare wires apart all the time, and do not solder onto the cell itself.
 3. **Check with a meter before you glue the pack's contacts:** plus must meet plus, and the magnets must attract. The other way round destroys the board. Let this half find its place on the other one, and then glue it. Screw on the pack's cover. Take the pack out again.
-4. Solder the XIAO's battery wires, the two resistors, the button and the screen's cable. Cover every bare joint with heat-shrink tube.
+4. With the [circuit board](#circuit-board), follow its own steps instead of this one. By hand: solder the XIAO's battery wires, the two resistors, the button and the screen's cable. Cover every bare joint with heat-shrink tube.
 5. Load the program, unplug the USB cable, connect the pack by its contacts, and try everything on the table.
 6. Lay the front face down. Put the screen in, with its glass toward the window, and hold it with the four clips and the 6 mm screws. Tighten them only until the board no longer moves, because **the glass breaks easily.** Longer screws would come out at the front.
-7. Fix the button in the hole at the top. Stick the XIAO to the floor with thick mounting tape, away from the wall screws, and the antenna flat to a side wall.
+7. Fix the button in the hole at the top. Without the circuit board, stick the XIAO to the floor with thick mounting tape, between the four small posts, and the antenna flat to a side wall.
 8. Take the pack out. Drive **all four** wall screws through the back into plugs: two in the upper bay and two behind the pack. Check for pipes and cables in the wall first. Their heads must not touch a wire, so put a piece of tape over the upper two.
 9. Screw on the front. Fix the turning bar on it with the M3 × 16 screw, just tight enough that it still turns by hand but does not turn by itself.
 10. Turn the bar to the side, below the screen. Put the pack's two tabs into the slots, and press the other end down until it clicks. **Turn the bar over the pack.**
@@ -212,7 +246,8 @@ To charge, turn the bar to the side, push the latch at the pack's end toward the
 It is meant as a starting point that a company can take further.
 
 - **Test first:** the current while asleep and during an update, months on one charge, Wi-Fi range from inside the case, the screen's fit, a year of pushing the pack in and out, and how well people understand an old picture.
-- **Make it cheaper:** a bare panel on your own circuit board, which also makes the case flatter. The module is over two thirds of the cost.
+- **Next circuit board:** one with its own certified Wi-Fi module and the screen's driver on it, in place of the bought boards.
+- **Make it cheaper:** a bare panel on that board, which also makes the case flatter. The module is over two thirds of the cost.
 - **Make alarms arrive sooner:** a radio that can be woken by the receiver, or a short Wi-Fi check between the full updates.
 - **Protect it:** encrypted storage and signed updates over the air, a password for the receiver's readings, and a clock chip so that "valid until" also works without the internet.
 - **Add:** Indian scripts, a stand for a shelf, receiver and LoRaWAN sensors together on one screen.
@@ -224,7 +259,7 @@ It is meant as a starting point that a company can take further.
 |---|---|
 | [`firmware/wall_display`](firmware/wall_display) | The program. `home_view.h` decides what is said, `picture.h` draws it, and `epaper.h` is our own driver for the screen. `sensor_link.h` is shared with other sensor products and comes from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`gateway`](gateway) | The bridge for LoRaWAN sensors |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model and its strength tests in `source` |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the circuit board in `pcb`, and the source of the 3D model and its strength tests in `source` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
@@ -239,5 +274,7 @@ If you pass on the finished program, keep to these licenses too. None of them as
 | [ArduinoJson](https://github.com/bblanchon/ArduinoJson) | MIT |
 | [Adafruit GFX](https://github.com/adafruit/Adafruit-GFX-Library), [U8g2_for_Adafruit_GFX](https://github.com/olikraus/U8g2_for_Adafruit_GFX) | BSD. The Helvetica fonts in it carry Adobe's and DEC's own free license. Name them all in your documentation |
 | [Arduino core for the ESP32](https://github.com/espressif/arduino-esp32) | **LGPL 2.1.** You have to let your customers replace this part, which usually means giving them the object files to link again. A company that does not want that can move the program to Espressif's ESP-IDF, which is under Apache 2.0 |
+
+The standard parts in `hardware/pcb/wall_display.step` are drawings from KiCad's library (CC BY-SA 4.0, with an exception for using them in designs).
 
 This is our reading and not legal advice.

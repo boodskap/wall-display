@@ -104,6 +104,12 @@ part "Case" {
   lock_foot = extrude(lock_foot_plan, 2.5 mm, draft: 45 deg)
   lock_pilot = hole(lock_post.top, at: [[6 mm, 45.8 mm]], d: 2.6 mm, depth: 12 mm)
 
+  // Posts for the circuit board, its underside at z 6. Screws M2 x 5
+  let board_at = [[-3 mm, 63.5 mm], [35 mm, 63.5 mm], [-3 mm, 90.5 mm], [35 mm, 90.5 mm]]
+  sketch board_posts_plan on screen_bay.floor { posts = repeat(circle(d: 6 mm), at: board_at) }
+  board_posts = extrude(board_posts_plan, 4 mm)
+  board_pilots = hole(board_posts.top, at: board_at, d: 1.6 mm, depth: 3.8 mm)
+
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame button_seat = place(origin: [mid_x + 38 mm, far_y, 7.6 mm], z: [0, 1, 0], x: [1, 0, 0])
   frame print_bed = place(body.bottom, at: [0, 0])
