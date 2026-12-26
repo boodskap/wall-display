@@ -4,6 +4,10 @@ A battery-powered screen for the wall that shows what your home's sensors say: h
 
 ![The wall display: an e-paper screen with four sensors, a red button on top, and a blue battery pack below, held by a turning bar](docs/images/display.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the XIAO on it](docs/images/pcb_assembled.png)
+
 It reads from the [LoRa Receiver](https://github.com/boodskap/lora-receiver) over your home Wi-Fi. The receiver can also pass the readings on to [Boodskap](https://boodskap.io), an IoT platform. The case is 112 × 142 × 24 mm, and 6 mm deeper at the bar that holds the battery pack.
 
 > [!IMPORTANT]
@@ -128,9 +132,7 @@ Also as a [PDF to print](docs/wiring_diagram.pdf).
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the XIAO on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#wall-display).
 
 The board replaces the wiring above. The XIAO is the same bought one, and the program does not change.
 
