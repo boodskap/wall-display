@@ -139,6 +139,8 @@ The board replaces the wiring above. The XIAO is the same bought one, and the pr
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/wall_display_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 It adds two things to the hand wiring: a transistor (Q1) that keeps a battery with swapped wires away from the XIAO, and two capacitors at the screen's supply.
 
 | In [`hardware/pcb`](hardware/pcb) | For |
