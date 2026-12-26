@@ -10,9 +10,10 @@ A battery-powered screen for the wall that shows what your home's sensors say: h
 
 It reads from the [LoRa Receiver](https://github.com/boodskap/lora-receiver) over your home Wi-Fi. The receiver can also pass the readings on to [Boodskap](https://boodskap.io), an IoT platform. The case is 112 × 142 × 24 mm, and 6 mm deeper at the bar that holds the battery pack.
 
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes.
+
 > [!IMPORTANT]
-> This is a proof of concept, not a finished product. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
->
 > **Do not use print files from before 25 December 2026, 17:45 UTC.** Their battery pack had no holes or too shallow ones for its screws, and its latch was too weak. In the new case, four small posts stand in the upper bay. Print all parts from one version.
 >
 > **It is not an alarm.** It makes no sound, and what it shows can be half an hour behind. Do not rely on it for smoke, gas, carbon monoxide, flooding or anybody's health.
