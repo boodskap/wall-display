@@ -10,10 +10,10 @@
 
 #include "sensor_link.h"
 
-constexpr size_t MOST_SENSORS = 32;  // as many as the receiver keeps
+constexpr size_t MOST_SENSORS = 64;  // as many as the receiver keeps
 constexpr size_t ROWS = 5;           // on one page
 
-// One sensor, as small as it can be: 32 of them have to stay in memory while the chip sleeps.
+// One sensor. While the chip sleeps, kept_home.h keeps them in less room.
 struct SensorRow {
   uint16_t id;
   uint16_t product;

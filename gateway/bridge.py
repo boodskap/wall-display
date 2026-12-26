@@ -22,7 +22,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 LINK_FILE = Path(__file__).resolve().parent.parent / "firmware" / "wall_display" / "sensor_link.h"
-MOST_SENSORS = 32
+MOST_SENSORS = 64
 LARGEST_REPORT = 100_000
 
 

@@ -16,7 +16,7 @@ It reads from the [LoRa Receiver](https://github.com/boodskap/lora-receiver) ove
 ## What it does
 
 - **Puts what needs attention first:** alarms, then silent sensors, then readings outside your limits. The rest follow in the receiver's order.
-- **Shows five sensors on a page,** up to 32 in all, with the names that you gave them on the receiver's page.
+- **Shows five sensors on a page,** up to 64 in all, with the names that you gave them on the receiver's page.
 - **Updates every 30 minutes,** or at once when you press the button. Each press also turns to the next page.
 - **Runs for about four months on a charge** by calculation. E-paper needs no power to keep its picture, and the display sleeps between updates.
 - **Is set up from a phone,** without an app.
@@ -265,7 +265,7 @@ It is meant as a starting point that a company can take further.
 
 | Folder | What is in it |
 |---|---|
-| [`firmware/wall_display`](firmware/wall_display) | The program. `home_view.h` decides what is said, `picture.h` draws it, and `epaper.h` is our own driver for the screen. `sensor_link.h` is shared with other sensor products and comes from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
+| [`firmware/wall_display`](firmware/wall_display) | The program. `home_view.h` decides what is said, `picture.h` draws it, `kept_home.h` keeps the readings while the chip sleeps, and `epaper.h` is our own driver for the screen. `sensor_link.h` is shared with other sensor products and comes from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`gateway`](gateway) | The bridge for LoRaWAN sensors |
 | [`hardware`](hardware) | STL, 3MF and STEP files, the circuit board in `pcb`, and the source of the 3D model and its strength tests in `source` |
 | [`docs`](docs) | Wiring diagram and pictures |

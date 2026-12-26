@@ -21,6 +21,7 @@
 #include "config.h"
 #include "epaper.h"
 #include "home_view.h"
+#include "kept_home.h"
 #include "picture.h"
 #include "receiver_answer.h"
 #include "screen_wires.h"
@@ -29,12 +30,13 @@
 GFXcanvas1 paper(400, 300);  // the picture in memory, 15 kB
 Picture<GFXcanvas1> picture(paper, 0, 1);
 Settings settings;
+Home home;  // what the receiver said last
 
 // Stays in memory while the chip sleeps, but not when the battery pack is taken out.
-constexpr uint32_t KEPT_MARK = 0x57445331;
+constexpr uint32_t KEPT_MARK = 0x57445332;
 struct Kept {
   uint32_t mark;
-  Home home;
+  KeptHome home;
   int64_t clockSetAt;       // when the internet last gave the time, 0 for never
   uint32_t clockMisses;     // updates since then that wanted the time
   uint32_t failuresInARow;
@@ -141,8 +143,9 @@ void setClock() {
   if (!clockWasSet) return;
   kept.clockMisses = 0;
   const int64_t shift = secondsNow() - (before + (millis() - beforeMs) / 1000);
-  for (size_t i = 0; i < kept.home.count; i++) kept.home.rows[i].heardAt += shift;
-  if (kept.home.askedAt) kept.home.askedAt += shift;
+  for (size_t i = 0; i < home.count; i++) home.rows[i].heardAt += shift;
+  if (home.askedAt) home.askedAt += shift;
+  kept.home.pack(home);
   kept.clockSetAt = secondsNow();
 }
 
@@ -167,7 +170,10 @@ Trouble askReceiver() {
     }
     http.end();
   }
-  if (trouble == Trouble::kNone) kept.home = fresh;
+  if (trouble == Trouble::kNone) {
+    home = fresh;
+    kept.home.pack(home);
+  }
   return trouble;
 }
 
@@ -211,6 +217,7 @@ void setup() {
     memset(&kept, 0, sizeof(kept));
     kept.mark = KEPT_MARK;
   }
+  kept.home.unpack(home);
   // After a fault, rest first. A fault that comes back each time would empty the battery in a day.
   // The old picture stays meanwhile, and it says until when it was valid.
   const esp_reset_reason_t reason = esp_reset_reason();
@@ -240,7 +247,7 @@ void setup() {
   while (digitalRead(PIN_BUTTON) == LOW && millis() - pressedAt < HOLD_FOR_SETUP_MS) delay(10);
   if (!settings.ready() || digitalRead(PIN_BUTTON) == LOW) setUp();
 
-  kept.page = byButton ? (kept.page + 1) % pagesFor(kept.home.count) : 0;
+  kept.page = byButton ? (kept.page + 1) % pagesFor(home.count) : 0;
   const Trouble trouble = askReceiver();
   WiFi.disconnect(true);
   WiFi.mode(WIFI_OFF);  // the screen takes seconds, and needs no Wi-Fi
@@ -248,7 +255,7 @@ void setup() {
   else kept.failuresInARow++;
 
   View v;
-  v.home = &kept.home;
+  v.home = &home;
   v.page = kept.page;
   v.now = secondsNow();
   v.clockGood = clockGood();

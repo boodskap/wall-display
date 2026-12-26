@@ -60,7 +60,7 @@ inline void readRow(JsonObjectConst s, int64_t now, SensorRow& row) {
 }
 
 // Reads from anything that ArduinoJson can read from. home stays as it was if the answer is not
-// whole or not the receiver's. Uses more than 10 kB of memory while it works.
+// whole or not the receiver's. Uses up to about 100 kB of memory while it works.
 template <typename Input>
 bool readAnswer(Input& input, int64_t now, Home& home) {
   JsonDocument filter;

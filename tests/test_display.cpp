@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "../firmware/wall_display/epaper.h"
+#include "../firmware/wall_display/kept_home.h"
 #include "../firmware/wall_display/picture.h"
 #include "../firmware/wall_display/receiver_answer.h"
 #include "check.h"
@@ -108,7 +109,7 @@ void testOrder(const Home& h) {
   for (size_t i = 0; i < 10; i++) SAME(h.rows[order[i]].name, wanted[i]);
   CHECK(needAttention(h, false) == 6);
   CHECK(needAttention(h, true) == 10);
-  CHECK(pagesFor(0) == 1 && pagesFor(5) == 1 && pagesFor(6) == 2 && pagesFor(32) == 7);
+  CHECK(pagesFor(0) == 1 && pagesFor(5) == 1 && pagesFor(6) == 2 && pagesFor(64) == 13);
 }
 
 void testBadAnswers(const std::string& good) {
@@ -132,11 +133,62 @@ void testBadAnswers(const std::string& good) {
   SAME(h->rows[0].name, "Sensor 0005");
 
   std::string many = "{\"sensors\":[";
-  for (int i = 1; i <= 40; i++) many += std::string(i > 1 ? "," : "") + "{\"id\":" + std::to_string(i) + ",\"name\":\"ääääääääääääääääääää\"}";
+  for (int i = 1; i <= 70; i++) many += std::string(i > 1 ? "," : "") + "{\"id\":" + std::to_string(i) + ",\"name\":\"ääääääääääääääääääää\"}";
   std::istringstream all(many + "]}");
   CHECK(readAnswer(all, NOW, *h));
   CHECK(h->count == MOST_SENSORS);
   CHECK(canDraw(h->rows[0].name) && strlen(h->rows[0].name) == 32);
+}
+
+// What stays in memory while the chip sleeps
+void testKept(const Home& h) {
+  auto kept = std::make_unique<KeptHome>();
+  auto back = std::make_unique<Home>();
+  const auto same = [&](const Home& a, size_t i, bool second) {
+    const SensorRow &x = a.rows[i], &y = back->rows[i];
+    SAME(y.name, x.name);
+    SAME(y.value, x.value);
+    SAME(y.second, second ? x.second : "");
+    SAME(y.alarm, x.alarm);
+    SAME(y.limit, x.limit);
+    CHECK(x.id == y.id && x.product == y.product && x.heard == y.heard && x.silent == y.silent && x.low == y.low && x.high == y.high && x.batteryLow == y.batteryLow && x.heardAt == y.heardAt);
+  };
+  kept->pack(h);
+  kept->unpack(*back);
+  CHECK(back->count == h.count && back->askedAt == h.askedAt);
+  for (size_t i = 0; i < h.count; i++) same(h, i, true);
+
+  // Before the first answer: empty memory is an empty home
+  memset(static_cast<void*>(kept.get()), 0, sizeof(KeptHome));
+  kept->unpack(*back);
+  CHECK(back->count == 0 && back->askedAt == 0);
+
+  // The longest texts everywhere, but no alarms: all of it fits
+  auto full = std::make_unique<Home>();
+  memset(static_cast<void*>(full.get()), 0, sizeof(Home));
+  full->count = MOST_SENSORS;
+  full->askedAt = NOW;
+  for (size_t i = 0; i < MOST_SENSORS; i++) {
+    SensorRow& r = full->rows[i];
+    r.id = 65535 - i;
+    r.heard = r.batteryLow = true;
+    r.heardAt = NOW - static_cast<int64_t>(i) * 100000;
+    memset(r.name, 'n', sizeof(r.name) - 1);
+    memset(r.value, 'v', sizeof(r.value) - 1);
+    memset(r.second, 's', sizeof(r.second) - 1);
+    memset(r.limit, 'l', sizeof(r.limit) - 1);
+  }
+  kept->pack(*full);
+  kept->unpack(*back);
+  CHECK(back->count == MOST_SENSORS);
+  for (size_t i = 0; i < MOST_SENSORS; i++) same(*full, i, true);
+
+  // An alarm at every sensor but the first: the ones that come first on the screen keep their second value
+  for (size_t i = 1; i < MOST_SENSORS; i++) memset(full->rows[i].alarm, 'a', sizeof(full->rows[i].alarm) - 1);
+  kept->pack(*full);
+  kept->unpack(*back);
+  CHECK(back->rows[1].second[0] && !back->rows[0].second[0] && !back->rows[MOST_SENSORS - 1].second[0]);
+  for (size_t i = 0; i < MOST_SENSORS; i++) same(*full, i, back->rows[i].second[0]);
 }
 
 void testPauses() {
@@ -257,10 +309,11 @@ int main() {
   testWords(*h);
   testOrder(*h);
   testBadAnswers(answer);
+  testKept(*h);
   testPauses();
   testScreen();
   drawAll(*h);
-  CHECK(sizeof(Home) < 7000);  // it must fit into the 8 kB that stay on while the chip sleeps
+  CHECK(sizeof(KeptHome) < 7100);  // it must fit into the 8 kB that stay on while the chip sleeps
   printf(failures ? "%d checks failed\n" : "The display's tests passed. Its pictures are in tests/build.\n", failures);
   return failures != 0;
 }
